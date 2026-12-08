@@ -1,66 +1,69 @@
-# IP Adresi Nedir ?
+# IP Adresi Nedir?
 
-IP (Internet Protocol), bir cihazın ağ üzerindeki mantıksal adresidir.
+IP (Internet Protocol), ağlar arasında paketlerin iletilmesinde kullanılan protokoldür. IP adresi ise bir ağ arayüzünü adreslemek için kullanılır. Bir cihazın birden fazla arayüzü ve IP adresi olabilir.
 
-Bir ağda birden fazla cihaz bulunur ve bu cihazların birbirleriyle veri alışverişi yapabilmesi için tanımlanabilir bir adres yapısına ihtiyaç vardır. IP adresi, bu ihtiyacı karşılar.
+Nasıl ki bir mektubun doğru yere ulaşabilmesi için adres bilgisi gerekiyorsa, ağ iletişiminde de kaynak ve hedef adreslerine ihtiyaç vardır.
 
-Basitçe ifade etmek gerekirse:
-IP adresi, veri paketlerinin doğru hedefe ulaşmasını sağlayan adresleme sistemidir.
+## IP adresinin temel görevleri
 
-Nasıl ki gerçek hayatta bir mektubun ulaşabilmesi için adres bilgisine ihtiyaç varsa, ağ ortamında da verinin doğru cihaza ulaşabilmesi için IP adresine ihtiyaç vardır.
+- Ağ arayüzlerini adreslemek.
+- Paketlerin kaynak ve hedefini belirtmek.
+- Yönlendiricilerin paketleri hedef ağa iletmesine yardımcı olmak.
 
-# IP Adresinin Temel Görevleri
+## IPv4 ve IPv6
 
-- Ağ üzerindeki cihazları adreslemek.
-- Veri paketlerini doğru hedefe yönlendirmek.
-- Ağlar arası iletişimi mümkün kılmak.
-IP olmadan routerlar ( yazı devamında bahsedeceğim ) paketi nereye göndereceğini bilemez.Bu nedenle IP internet yapısının temel taşlarından biridir.
+IP'nin iki ana sürümü IPv4 ve IPv6'dır.
 
-# IPv4 ve IPv6 Nedir ?
+### IPv4
 
-IP protokolünün iki ana sürümü bulunmaktadır.
+- 32 bit uzunluğundadır.
+- Noktalarla ayrılmış dört oktet olarak ondalık biçimde gösterilir.
+- Örnek: `192.168.1.154`.
 
-## IPv4
-- 32 bit uzunluğundadırlar.
-- 4 oktetden oluşurlar.
-- Noktalara ayrılmış ondalık sayı formatında gösterilirler.
+IPv4 adres uzayı yaklaşık 4,3 milyar adres içerir. Bunların tamamı genel internette kullanılabilir adresler değildir.
 
-Örneğin : 192.168.1.154 gibi bir gösterimi bulunur.
+### Public ve private IPv4 adresleri
 
-IPv4 yaklaşık 4.3 milyar adres kapasitesine sahiptir.Tabi ki internet büyümesiyle bu adresler yetersiz gelmeye başladı.
+**Public adresler**, genel internette yönlendirilebilir adreslerdir. Bir public IP'ye sahip olmak, cihazdaki her servise dışarıdan erişilebildiği anlamına gelmez; güvenlik duvarı ve servis ayarları da belirleyicidir.
 
-### IPv4 Adresler 2'ye Ayrılır
+**Private adresler**, özel ağlarda kullanılır ve genel internette yönlendirilmez. Farklı özel ağlar aynı adresleri kullanabilir.
 
-##### Public IP
-İnternet üzerinden doğrudan erişilebilen adreslerdir.
-##### Private IP
-Yerel ağ içerisinde kullanılan adreslerdir internet üzerinden doğrudan erişemeyiz.
+RFC 1918'de tanımlanan private IPv4 aralıkları:
 
-Private IP aralıkları:
-- 10.0.0.0/8
-- 172.16.0.0-172.31.255.255
-- 192.168.0.0/16
+| CIDR | Adres aralığı |
+| --- | --- |
+| `10.0.0.0/8` | `10.0.0.0 – 10.255.255.255` |
+| `172.16.0.0/12` | `172.16.0.0 – 172.31.255.255` |
+| `192.168.0.0/16` | `192.168.0.0 – 192.168.255.255` |
 
-## IPv6
-IPv6 , IPv4 adresler yetersiz gelmeye başladığı için geliştirilen bir IP sürümdür.
+Public/private ayrımı dışında loopback, link-local ve multicast gibi özel amaçlı adresler de vardır.
+
+### IPv6
+
+IPv6, daha geniş bir adres uzayı sunar.
+
 - 128 bit uzunluğundadır.
-- Hexadecimal format kullanır.
-- Çok daha egniş bir adresleme kapasitesine sahiptir.
+- İki noktayla ayrılan hexadecimal gruplarla gösterilir.
+- Örnek: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`.
 
-Örneğin : 2001:0db8:85a3:0000:0000:8a2e:0370:7334 gibi bir gösterimi vardır.
+IPv6 adresleri yalnızca unicast değildir; multicast ve anycast adresleme de bulunur.
 
-# Peki IP Adresleri Manipule Edilebilir mi ?
+## Güvenlik açısından IP adresleri
 
-IP adresi üzerinden :
-- Açık port taraması yapılabilir.
-- Sistem üzerinde çalışan servisler tespit edilebilir.
-- Log analizlerinde kaynak ve hedef belirlenebilir.
-  
-Fakat unutmayalım :
-- NAT
-- Proxy
-- VPN
-- IP Spoofing 
-gibi teknikler ile gizlenebilir veyahut manipule edilebilirler.
+IP adresleri; servis incelemelerinde, port taramalarında ve log analizlerinde kaynak veya hedefi belirlemek için kullanılır.
 
-Kısaca birçok bilgi toplayabilirsin fakat bu bilgilere körü körüne güvenmemek gerek.
+Bununla birlikte bir IP adresi tek başına bir kişinin kimliğini kanıtlamaz:
+
+- **NAT**, ağlar arasında adres dönüşümü yapar.
+- **Proxy ve VPN**, hedefin gördüğü kaynak adresini değiştirebilir.
+- **IP spoofing**, paketlerdeki kaynak IP adresinin sahte olarak yazılmasıdır.
+
+Bu yöntemlerin işlevleri farklıdır; logları değerlendirirken ağın yapısını da dikkate almak gerekir.
+
+## Kaynaklar
+
+- [RFC 1918 — Private IPv4 adresleri](https://www.rfc-editor.org/rfc/rfc1918)
+- [RFC 4291 — IPv6 adresleme mimarisi](https://www.rfc-editor.org/rfc/rfc4291)
+
+- [RFC 3022 — NAT](https://www.rfc-editor.org/rfc/rfc3022)
+- [RFC 2827 — Kaynak IP sahteciliği](https://www.rfc-editor.org/rfc/rfc2827)
